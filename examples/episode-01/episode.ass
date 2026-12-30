@@ -1,0 +1,57 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,Microsoft YaHei,36,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2,1,2,60,60,41,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:04.22,0:00:07.32,Dialogue,,0,0,0,,{\fad(55,60)}嘿嘿，这鱼烤着吃，准香！
+Dialogue: 0,0:00:16.53,0:00:19.45,Dialogue,,0,0,0,,{\fad(55,60)}这位兄弟，你打哪儿来的？
+Dialogue: 0,0:00:20.69,0:00:21.87,Dialogue,,0,0,0,,{\fad(55,60)}灵界。
+Dialogue: 0,0:00:21.95,0:00:25.12,Dialogue,,0,0,0,,{\fad(55,60)}敢问道友，此地离天渊城有多远？
+Dialogue: 0,0:00:26.48,0:00:27.96,Dialogue,,0,0,0,,{\fad(55,60)}天渊城？
+Dialogue: 0,0:00:28.00,0:00:29.95,Dialogue,,0,0,0,,{\fad(55,60)}俺老猪听都没听过。
+Dialogue: 0,0:00:32.72,0:00:35.67,Dialogue,,0,0,0,,{\fad(55,60)}半个钟头前，我还在灵界渡劫。
+Dialogue: 0,0:00:36.58,0:00:37.94,Dialogue,,0,0,0,,{\fad(55,60)}那声鼓响……
+Dialogue: 0,0:00:38.00,0:00:40.27,Dialogue,,0,0,0,,{\fad(55,60)}竟让最后一道天雷拐了弯。
+Dialogue: 0,0:00:45.29,0:00:48.37,Dialogue,,0,0,0,,{\fad(55,60)}施主，可伤着了哪里？
+Dialogue: 0,0:00:51.33,0:00:54.43,Dialogue,,0,0,0,,{\fad(55,60)}贫僧唐三藏，从东土大唐来，
+Dialogue: 0,0:00:54.45,0:00:56.41,Dialogue,,0,0,0,,{\fad(55,60)}往西天拜佛求经。
+Dialogue: 0,0:00:56.64,0:00:59.83,Dialogue,,0,0,0,,{\fad(55,60)}这是我的徒弟，猪八戒、沙悟净。
+Dialogue: 0,0:01:01.51,0:01:02.72,Dialogue,,0,0,0,,{\fad(55,60)}在下韩立。
+Dialogue: 0,0:01:02.93,0:01:04.45,Dialogue,,0,0,0,,{\fad(55,60)}多谢法师。
+Dialogue: 0,0:01:07.18,0:01:08.55,Dialogue,,0,0,0,,{\fad(55,60)}西边……
+Dialogue: 0,0:01:08.77,0:01:10.78,Dialogue,,0,0,0,,{\fad(55,60)}接引法阵还有感应。
+Dialogue: 0,0:01:12.81,0:01:14.96,Dialogue,,0,0,0,,{\fad(55,60)}师父，离他远些！
+Dialogue: 0,0:01:20.83,0:01:22.72,Dialogue,,0,0,0,,{\fad(55,60)}在山上放水害人！
+Dialogue: 0,0:01:22.76,0:01:26.27,Dialogue,,0,0,0,,{\fad(55,60)}说，你跟那敲鼓的妖怪什么关系？
+Dialogue: 0,0:01:28.26,0:01:29.98,Dialogue,,0,0,0,,{\fad(55,60)}阁下见过那面鼓？
+Dialogue: 0,0:01:30.68,0:01:31.99,Dialogue,,0,0,0,,{\fad(55,60)}果然认得！
+Dialogue: 0,0:01:32.07,0:01:33.99,Dialogue,,0,0,0,,{\fad(55,60)}吃俺老孙一棒！
+Dialogue: 0,0:01:43.14,0:01:44.99,Dialogue,,0,0,0,,{\fad(55,60)}好硬的剑！再来！
+Dialogue: 0,0:02:02.03,0:02:04.05,Dialogue,,0,0,0,,{\fad(55,60)}沙师弟，快收拾行李。
+Dialogue: 0,0:02:04.09,0:02:06.16,Dialogue,,0,0,0,,{\fad(55,60)}咱们怕是要换大师兄了。
+Dialogue: 0,0:02:22.42,0:02:24.14,Dialogue,,0,0,0,,{\fad(55,60)}你看得见俺？
+Dialogue: 0,0:02:24.68,0:02:27.36,Dialogue,,0,0,0,,{\fad(55,60)}道友变的黄蜂，飞过水面时，
+Dialogue: 0,0:02:27.53,0:02:29.71,Dialogue,,0,0,0,,{\fad(55,60)}底下的鱼全吓跑了。
+Dialogue: 0,0:02:31.51,0:02:32.76,Dialogue,,0,0,0,,{\fad(55,60)}悟空！
+Dialogue: 0,0:02:32.82,0:02:35.29,Dialogue,,0,0,0,,{\fad(55,60)}为师让你探路，你怎么回来就打人？
+Dialogue: 0,0:02:36.03,0:02:38.44,Dialogue,,0,0,0,,{\fad(55,60)}师父，那妖怪一敲鼓，
+Dialogue: 0,0:02:38.45,0:02:40.32,Dialogue,,0,0,0,,{\fad(55,60)}天上就裂了个大口子！
+Dialogue: 0,0:02:40.46,0:02:42.59,Dialogue,,0,0,0,,{\fad(55,60)}先是海水，接着就是他！
+Dialogue: 0,0:02:42.61,0:02:44.94,Dialogue,,0,0,0,,{\fad(55,60)}山下的村子险些被冲走！
+Dialogue: 0,0:02:46.25,0:02:47.55,Dialogue,,0,0,0,,{\fad(55,60)}有人受伤吗？
+Dialogue: 0,0:02:47.60,0:02:49.51,Dialogue,,0,0,0,,{\fad(55,60)}有个老汉摔折了腿。
+Dialogue: 0,0:02:50.39,0:02:51.79,Dialogue,,0,0,0,,{\fad(55,60)}劳烦带路。
+Dialogue: 0,0:02:51.92,0:02:55.09,Dialogue,,0,0,0,,{\fad(55,60)}那片海水，多半是跟着韩某一起来的。
+Dialogue: 0,0:02:55.68,0:02:57.05,Dialogue,,0,0,0,,{\fad(55,60)}怪不得！
+Dialogue: 0,0:02:57.06,0:02:59.99,Dialogue,,0,0,0,,{\fad(55,60)}我说这山沟里的鱼，怎么一股子咸味！
+Dialogue: 1,0:00:10.70,0:00:14.94,Dialogue,,0,0,0,,{\an7\pos(62,70)\fad(500,440)\fnKaiTi\b1\fs49\fsp3\bord1.1\blur0.45\shad2\3c&H21140B&\4c&H150F0A&\1c&HE2F3FF&}韩立误入西游世界
+Dialogue: 1,0:00:11.15,0:00:14.94,Dialogue,,0,0,0,,{\an7\pos(62,135)\fad(500,440)\fnKaiTi\b1\fs30\fsp3\bord1.1\blur0.45\shad2\3c&H21140B&\4c&H150F0A&\1c&H97D9FF&}第一集 · 天上掉下个青衣人
+Dialogue: 1,0:00:30.22,0:00:33.30,Dialogue,,0,0,0,,{\an7\pos(62,65)\fad(500,440)\fnKaiTi\b1\fs35\fsp3\bord1.1\blur0.45\shad2\3c&H21140B&\4c&H150F0A&\1c&HF2F5FE&}灵界 · 劫雷初降

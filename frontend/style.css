@@ -1,0 +1,224 @@
+@import './panels.css';
+
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body, h2 {margin: 0}
+body {font: 14px/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif}
+.shell {
+  --bg: #f4f5fa;
+  --paper: #fff;
+  --soft: #fafaff;
+  --line: #e6e7ee;
+  --ink: #26283a;
+  --body: #393d53;
+  --muted: #6c7086;
+  --accent: #5c4ed6;
+  --tint: #eeecff;
+  --good: #278466;
+  --error: #ba453c;
+  display: flex;
+  background: var(--bg);
+  color: var(--ink);
+  height: 100vh;
+  height: 100dvh;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 30%, transparent) transparent;
+  font-variant-numeric: tabular-nums;
+}
+.dark {
+  --bg: #14141c;
+  --paper: #1e202b;
+  --soft: #1b1c27;
+  --line: #343646;
+  --ink: #f0effa;
+  --body: #d6d5e4;
+  --muted: #adaec5;
+  --accent: #b1a7ff;
+  --tint: #332f53;
+  --good: #73d6b6;
+  --error: #ff998e;
+  color-scheme: dark;
+}
+::selection {background: #b4aaff80}
+button, input, textarea {
+  min-width: 0; background: none; font: inherit; color: inherit; padding: 0; border: 0;
+}
+button, .bar, footer, header, .brand, .search, .find-bar, small, b, .library-label,
+.library-foot, .outline-head, .font-size, .alert {display: flex; align-items: center; gap: 8px}
+button {
+  justify-content: center; border-radius: 8px; padding: 8px 12px;
+  white-space: nowrap; font-weight: 500; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+button:hover:not(:disabled) {background-color: var(--bg); color: var(--ink)}
+button:disabled {opacity: .55; cursor: default}
+button:focus-visible, input:focus-visible, select:focus-visible {outline: 2px solid var(--accent); outline-offset: 1px}
+button.icon {height: 32px; width: 32px; padding: 0; flex: none}
+button.primary {
+  background: #6255db; color: white; font-weight: 600; padding: 9px 17px;
+  box-shadow: 0 2px 4px #463ac116;
+}
+button.primary:hover:not(:disabled) {background: #5044c8; color: white}
+button.primary:disabled {opacity: .7}
+button.selected, button[aria-pressed=true], button.selected:hover:not(:disabled) {
+  background: var(--tint); color: var(--accent);
+}
+.right {margin-left: auto}
+.divider {width: 1px; height: 18px; background: var(--line); margin: 0 9px}
+svg {width: 17px; height: 17px; flex: none; stroke-width: 1.85}
+small, p {font-size: 13px; color: var(--muted); font-weight: 400}
+em {font-style: normal; opacity: .7}
+h2 {margin-bottom: 16px; font-size: 20px}
+aside, main, article, .manuscript, .outline {display: flex; flex-direction: column; min-width: 0; min-height: 0}
+aside, header, article {background: var(--paper)}
+
+/* Library */
+aside {
+  width: clamp(238px, 19vw, 284px); flex: none; padding: 0 18px;
+  border-right: 1px solid var(--line); position: relative;
+}
+.brand {height: 82px; padding: 0 5px; gap: 11px; font-size: 22px; font-weight: 700; letter-spacing: .035em}
+.brand img {width: 36px; height: 36px}
+.brand span {color: var(--muted); letter-spacing: .11em; font-size: 10px; font-weight: 600; margin-top: 6px}
+.mobile-close, .veil, .outline-shade {display: none}
+.new-story.primary {min-height: 42px; border-radius: 10px; font-size: 15px}
+.new-story svg {width: 19px; height: 19px}
+.search {height: 38px; background: var(--bg); border: 1px solid transparent; padding: 0 10px; border-radius: 9px; color: var(--muted)}
+aside .search {margin: 12px 0 26px}
+.search:focus-within {border-color: var(--accent)}
+.search input {width: 100%; color: var(--ink); outline: none}
+.search .icon {width: 21px}
+input::placeholder, textarea::placeholder {color: var(--muted); opacity: .8}
+.library-label {padding: 0 6px; color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 11px}
+.library-label span, .outline-head small {background: var(--bg); font: 600 12px/19px "Segoe UI", sans-serif; padding: 0 6px; border-radius: 6px}
+nav {flex: 1; min-height: 0; overflow-y: auto; margin: 0 -5px; z-index: 1}
+nav button {width: 100%; padding: 12px; justify-content: flex-start; margin-bottom: 5px; gap: 11px; border-radius: 10px}
+nav button:hover:not(.selected):not(:disabled) {background: var(--soft)}
+.cover {
+  display: grid; place-items: center; width: 34px; height: 43px;
+  color: #fff; flex: none; border-radius: 3px 6px 6px 3px;
+  background: linear-gradient(145deg,#57b7aa,#318e85);
+  box-shadow: inset 3px 0 #3d336321, inset 4px 0 #ffffff38, inset 0 -2px #44348022;
+}
+.cover-1 {background: linear-gradient(145deg,#f3ab79,#d67a57)}
+.cover-2 {background: linear-gradient(145deg,#9786fb,#6253db)}
+.book-meta {min-width: 0; text-align: left}
+.book-meta b, .outline-items span {display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap}
+.book-meta small {margin-top: 4px; font-size: 12px; gap: 6px}
+nav > p {padding: 0 12px; text-align: center}
+.landscape {
+  height: min(18vh, 150px); background: url('/hills.svg') no-repeat center bottom / 100% auto;
+  margin: 0 -18px; opacity: .8; pointer-events: none;
+}
+.dark .landscape {opacity: .38}
+.library-foot {font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding: 18px 6px}
+.library-foot span {font-size: 11px; letter-spacing: .05em}
+
+/* Workspace */
+main {flex: 1; --gutter: clamp(16px, 2.1vw, 34px)}
+header {
+  height: 66px; flex: none; padding: 0 var(--gutter); gap: 10px;
+  color: var(--muted); border-bottom: 1px solid var(--line);
+}
+header > button[aria-current] {height: 100%; border-radius: 0; position: relative; font-size: 15px; padding: 0 14px}
+header > button[aria-current=true] {color: var(--accent); font-weight: 600}
+header > button[aria-current=true]::after {
+  content: ''; position: absolute; left: 9px; right: 9px; bottom: -1px; height: 3px;
+  background: var(--accent); border-radius: 3px 3px 0 0;
+}
+header > button[aria-current]:hover:not(:disabled) {background: none; color: var(--accent)}
+header .icon svg {width: 19px; height: 19px}
+header .right > button {border: 1px solid var(--line); color: var(--body); font-size: 13px}
+.alert {margin: 12px var(--gutter) 0; background: var(--paper); color: var(--error); padding: 6px 14px; border-radius: 10px}
+article, article.analysis-workspace {
+  flex: 1; width: min(1400px, 100% - 2 * var(--gutter)); margin: var(--gutter) auto;
+  border-radius: 15px; border: 1px solid var(--line); overflow: hidden;
+  box-shadow: 0 3px 12px #27284806, 0 1px 2px #27284804;
+}
+.bar, footer, .find-bar {padding: 13px 20px; flex: none; border-bottom: 1px solid var(--line); color: var(--body); gap: 5px}
+.bar button {font-size: 13px; gap: 7px}
+.bar button:not(.primary) {padding: 8px 11px}
+.font-size {border: 1px solid var(--line); border-radius: 8px; gap: 2px; font-size: 13px; margin-left: 6px}
+.font-size .icon {height: 30px; width: 30px}
+.font-size svg {width: 14px; height: 14px}
+.find-bar {background: var(--soft); color: var(--muted); padding-block: 6px; gap: 10px}
+.find-bar input {outline: none; flex: 1; color: var(--ink)}
+.paper {display: flex; flex: 1; position: relative; min-height: 0}
+.manuscript {flex: 1; margin: 0 auto; padding: 28px clamp(20px, 4%, 72px) 8px; max-width: 1000px; gap: 18px}
+.manuscript input {line-height: 1.6; font-size: 27px; font-weight: 650; outline: none; letter-spacing: .02em}
+.manuscript textarea {
+  color: var(--body); min-height: 0; flex: 1; resize: none; outline: none;
+  line-height: 2.08; letter-spacing: .02em; padding-right: 18px; margin-right: -18px;
+  scrollbar-gutter: stable; overflow-wrap: break-word;
+}
+.manuscript :focus {caret-color: var(--accent)}
+.outline {
+  flex: none; width: clamp(222px, 21vw, 300px); padding: 20px 14px 8px;
+  border-left: 1px solid var(--line); background: var(--paper);
+}
+.outline-head {padding-left: 10px; font-weight: 600; margin-bottom: 10px}
+.outline-head button {color: var(--muted)}
+.outline-head svg {width: 15px}
+.outline-items {overflow-y: auto; padding-right: 4px}
+.outline-items button {
+  width: 100%; justify-content: flex-start; text-align: left; padding: 10px;
+  font-size: 13px; color: var(--body); gap: 12px; margin-bottom: 3px;
+}
+.outline-items button[aria-current=true] {font-weight: 600; background-color: var(--tint); color: var(--accent)}
+.outline-items small {font-size: 11px; flex: none}
+.outline-items button[aria-current=true] small {color: var(--accent)}
+.outline-items p {padding-left: 10px}
+article > footer {border: 0; border-top: 1px solid var(--line); padding: 14px 25px; gap: 14px}
+article > footer svg {color: var(--good)}
+.revision {border-left: 1px solid var(--line); padding-left: 14px}
+@media (max-height: 640px) {
+  .landscape {display: none}
+  header, .brand {height: 54px}
+  .bar, article > footer {padding-block: 7px}
+  article, article.analysis-workspace {margin-block: 10px}
+  .manuscript {padding-top: 12px; gap: 6px}
+}
+@media (max-width: 1120px) {
+  .outline {position: absolute; inset: 0 0 0 auto; width: min(310px, 84%); z-index: 2}
+  .outline-shade, .veil {display: block; position: absolute; inset: 0; background: #16143944; z-index: 1}
+  .veil {display: none}
+  .bar {padding-inline: 12px; gap: 2px}
+  .bar button:not(.primary) {padding-inline: 8px}
+  .bar .primary {padding-inline: 12px}
+}
+@media (max-width: 920px) {
+  .editor .bar button[aria-pressed] span {display: none}
+  .bar .divider {margin: 0 5px}
+}
+@media (max-width: 800px) {
+  aside {position: fixed; inset: 0 auto 0 0; width: min(288px, 88vw); z-index: 5}
+  .veil {display: block; position: fixed; z-index: 4}
+  .mobile-close {display: flex}
+  header {height: 56px; gap: 5px; padding-inline: 10px}
+  header .divider {margin: 0 4px}
+  header > button[aria-current] {font-size: 14px; padding: 0 8px}
+  main {--gutter: 12px}
+}
+@media (max-width: 610px) {
+  main {--gutter: 0px}
+  article, article.analysis-workspace {border: 0; border-radius: 0}
+  header .right > button span, .editor .bar button span, header .divider {display: none}
+  header .right > button {padding: 8px; border: 0; color: inherit}
+  header {gap: 2px; padding-inline: 6px}
+  header > button[aria-current] {gap: 5px; font-size: 13px}
+  .bar {padding: 10px 8px}
+  .bar .primary {padding-inline: 10px}
+  .find-bar {padding: 6px 12px; gap: 4px}
+  .manuscript {padding: 17px 20px 6px; gap: 12px}
+  .manuscript input {font-size: 23px}
+  article > footer {gap: 8px; padding: 12px 14px}
+  article > footer small {font-size: 12px; gap: 4px}
+  .revision {padding-left: 8px}
+}
+@media (max-width: 370px) {
+  header > button[aria-current] svg, .bar .divider, .revision {display: none}
+  .bar {padding-inline: 5px}
+  .bar .primary {padding-inline: 7px}
+  .font-size {margin-left: 0}
+}
+.import-preview{width:min(560px,94vw);max-height:88vh;overflow:auto}.import-preview label{display:grid;gap:6px;margin-top:16px}.import-preview pre{white-space:pre-wrap;max-height:35vh;overflow:auto;font:inherit;line-height:1.8;padding:14px;background:var(--soft);border-radius:8px}.import-preview footer{display:flex;justify-content:flex-end;gap:12px}

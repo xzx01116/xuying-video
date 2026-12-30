@@ -1,0 +1,21 @@
+.causal-panel {margin:20px 0;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.causal-panel h3 {display:flex;gap:8px;align-items:center;margin:0}
+.causal-panel h3 svg,.causal-panel>.row>span {color:var(--accent)}
+.causal-panel .row {flex-wrap:wrap}
+.causal-budget {display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--soft);padding:12px 16px;border-radius:10px;margin-bottom:8px}
+.studio .causal-budget label:not(.row) {margin:0;font-size:12px}
+.studio .causal-budget input[type=number] {width:90px;padding:6px 8px;font-size:14px}
+.causal-budget small,.chain-steps small {display:flex;align-items:center;gap:4px;color:var(--muted)}
+.causal-panel .chain {margin:14px 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.chain-steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin-top:10px}
+.chain-steps>div {background:var(--soft);border-radius:9px;padding:12px;min-width:0}
+.chain-steps>div.unplanned {background:color-mix(in srgb,var(--error) 6%,var(--paper));border:1px dashed var(--error)}
+.chain-steps small svg {height:13px;width:13px}
+.chain-steps button {padding:2px 4px}
+.causal-panel summary {cursor:pointer;font-size:13px;color:var(--muted);padding:6px 0}
+.causal-panel>.chain+.chain {margin-top:18px}
+.causal-panel details .fact small {flex-wrap:wrap}
+.causal-panel>.chain label.row {cursor:pointer;margin:0;gap:4px}
+.causal-panel input[type=checkbox],.new-plan input[type=checkbox] {accent-color:var(--accent)}
+.new-plan .causal-toggle {background:var(--tint);padding:14px;border-radius:10px;cursor:pointer;font-weight:600}
+.new-plan .causal-toggle input {flex-shrink:0}

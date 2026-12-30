@@ -1,0 +1,89 @@
+dialog {
+  width: min(410px, 92vw); padding: 26px; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 80px #15133126;
+}
+dialog::backdrop {background: #17162c66}
+dialog input:not([type=checkbox]) {
+  width: 100%; padding: 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--bg);
+}
+dialog form > div {display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px}
+.models {width: min(500px, 96vw)}
+.models fieldset {border: 0; margin: 0; padding: 0; min-width: 0}
+.models label {display: block; padding: 7px 0}
+.models input {display: block; margin-top: 6px}
+.models .tabs {display: flex; background: var(--bg); border-radius: 10px; margin: 14px 0; padding: 4px}
+.tabs button {flex: 1}
+.models footer {justify-content: end; padding: 14px 0 0; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: none}
+.models .clear {display: flex; gap: 8px}
+.clear input {width: auto; margin: 0}
+.models p {line-height: 1.65}
+.models [role=status] {color: var(--accent)}
+
+.analysis-workspace .bar {gap: 10px}
+.analysis-content {
+  overflow: auto; flex: 1; padding: 24px clamp(16px, 5%, 42px); scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+}
+.analysis-title, .analysis-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 12px}
+.analysis-title h1 {font-size: 25px; margin: 0}
+.analysis-intro > p {line-height: 1.8}
+.analysis-actions {margin: 12px 0}
+.analysis-actions small {line-height: 1.6}
+.progress-panel, .analysis-card {border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0}
+.progress-panel {padding-block: 14px}
+.progress-panel > div, .semantic-unit > div, .analysis-filter {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.progress-panel progress {width: 100%; height: 7px; display: block; margin: 12px 0 4px; border: none; accent-color: var(--accent)}
+.progress-panel progress::-webkit-progress-bar {background: var(--bg); border-radius: 8px}
+.progress-panel progress::-webkit-progress-value {background: var(--accent); border-radius: 8px}
+.analysis-metrics {display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 15px 0 22px}
+.analysis-metrics > button {border-radius:12px;background:var(--bg);padding:12px 18px;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;text-align:left;border:1px solid transparent}
+.analysis-metrics > button[aria-pressed=true],.segment-bars button[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+.analysis-metrics strong {display: block; color: var(--accent); font-size: 23px}
+.analysis-card h3 {display: flex; align-items: center; gap: 8px; margin: 0 0 10px}
+.summary-copy {font-size: 15px; color: var(--ink); line-height: 1.9; white-space: pre-wrap}
+.analysis-filter {flex-wrap: wrap}
+.analysis-filter select {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  padding: 8px; border-radius: 8px; font: inherit;
+}
+.segment {padding: 0; overflow: hidden; margin: 10px 0}
+.segment-toggle {width: 100%; justify-content: flex-start; padding: 16px; font-weight: 600}
+.segment-toggle small {margin-left: auto}
+.segment-toggle .flipped {transform: rotate(180deg)}
+.segment-detail {padding: 0 18px 12px}
+.segment-detail > p {margin-top: 0}
+.semantic-unit {border-top: 1px solid var(--line); padding: 14px 0}
+.semantic-unit > div {flex-wrap: wrap; gap: 5px}
+.semantic-unit button {color: var(--accent); background: var(--tint); font-size: 13px; padding: 6px 10px}
+.semantic-unit p {font-size: 15px; color: var(--ink); margin: 8px 0 6px}
+.semantic-unit blockquote {
+  font-size: 14px; margin: 10px 0 0; padding-left: 10px; border-left: 2px solid var(--line);
+  color: var(--muted); line-height: 1.7; white-space: pre-wrap;
+}
+.analysis-empty {display: grid; justify-items: center; padding: 48px 12px; color: var(--muted); text-align: center}
+.analysis-empty svg {width: 36px; height: 36px; color: var(--accent)}
+.analysis-empty h3 {margin: 12px 0 0}
+.analysis-workspace .analysis-error, .semantic-unit .analysis-error {color: var(--error)}
+@media (max-width: 680px) {
+  .analysis-workspace .bar {gap: 4px}
+  .analysis-metrics {gap: 6px}
+  .analysis-metrics > button {padding: 8px}
+  .analysis-metrics small {font-size: 12px}
+  .analysis-filter {gap: 6px}
+  .analysis-filter b {width: 100%; margin-bottom: 6px}
+  .analysis-filter .search {flex: 1; min-width: 0; margin-left: 0}
+  .segment-toggle {flex-wrap: wrap; white-space: normal}
+  .segment-toggle small {margin-left: 0; order: 2; width: 100%; text-align: left}
+  .segment-toggle svg {margin-left: auto}
+  .analysis-title {gap: 5px}
+  .analysis-content {padding: 18px 14px; scrollbar-gutter: auto}
+}
+@media (max-width: 480px) {
+  .models {padding: 16px}
+  .models footer button {padding-inline: 8px}
+  .analysis-workspace .bar button:not(.primary) {padding-inline: 5px}
+  .analysis-actions small {font-size: 12px}
+}

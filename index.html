@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>叙影 · 中文长视频创作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#203830;font:15px "Microsoft YaHei",sans-serif}header,main,footer,.row{display:flex;align-items:center;gap:14px}header{background:#153e36;color:white;padding:20px 5%}strong{font: bold 23px serif;letter-spacing:3px}small,footer{font-size:13px;color:#667973}header small{color:#bee1d4}main{max-width:1180px;margin:44px auto;padding:0 24px;align-items:stretch;gap:32px}aside{width:238px}section{background:white;border:1px solid #dde2db;border-radius:15px;flex:1;min-width:0;padding:28px 34px}button{font:inherit;cursor:pointer;background:white;color:#215448;border:1px solid #d2ded7;border-radius:9px;padding:10px 16px}button:hover{background:#e4f1ea}.primary{background:#19664f;color:white;border:none}.primary:hover{background:#12503d}aside button{width:100%;margin-bottom:8px}nav button{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border-color:transparent}nav .active{background:#dcebe1;font-weight:bold}h3{font-size:14px;margin:30px 0 14px}.row,footer{flex-wrap:wrap}.push{margin-left:auto}input,textarea{display:block;width:100%;border:0;font:inherit;color:inherit}input{font-size:26px;font-weight:bold;margin:28px 0 12px}textarea{line-height:2;font-size:17px;resize:vertical;min-height:45vh}footer{border-top:1px solid #eee;padding-top:20px;margin-top:18px}#status{color:#96511e}summary{cursor:pointer}details{line-height:1.9;margin-top:22px;color:#526c60} @media(max-width:740px){main{flex-direction:column;margin:20px auto;padding:0 14px;gap:16px}aside{width:100%}section{padding:18px}nav{max-height:130px;overflow:auto}h3{margin:12px 0}}
+</style>
+<header><strong>◩ 叙影</strong><small>中文长视频创作台</small><small class="push">DDW GROUP　/　01 原文</small></header>
+<main><aside><button id="create" class="primary">＋ 新建小说</button><h3>我的小说</h3><nav></nav>
+<details><summary>数据保存在哪里？</summary>保存在当前浏览器的本地存储中。换浏览器、移动页面或清除数据可能导致记录不可用。重要原文请导出备份。</details></aside>
+<section><div class="row"><b>原文编辑</b><button class="push" id="pick">导入 TXT</button><button id="download">导出 TXT</button></div>
+<input type="file" id="file" accept=".txt" hidden style="display:none">
+<input id="title" aria-label="小说标题" placeholder="输入小说标题">
+<textarea id="body" aria-label="小说正文" placeholder="粘贴中文小说，或导入 UTF-8 编码的 TXT 文件。导入时会新建一篇小说。"></textarea>
+<footer><span id="count"></span><span id="status" role="status"></span><button class="primary push" id="save">保存原文</button></footer>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), key='ddw.stories.v1'
+let stories=[],current=-1,dirty=false,blocked=false
+function message(s){$('status').textContent=s}
+function count(){
+ const s=$('body').value
+ $('count').textContent=Array.from(s.replace(/\s/g,'')).length+' 字符（不含空白） · '+s.split(/\n/).filter(x=>x.trim()).length+' 段'
+}
+function display(i,t='',s=''){
+ current=i;dirty=false
+ $('title').value=stories[i]?.title??t
+ $('body').value=stories[i]?.body??s
+ count();message(i<0?'尚未保存':'已保存')
+ const nav=document.querySelector('nav')
+ nav.replaceChildren()
+ if(!stories.length)nav.textContent='还没有保存的小说'
+ stories.forEach((item,j)=>{
+ const b=document.createElement('button')
+ b.textContent=item.title;b.title=item.title;b.className=i===j?'active':''
+ b.onclick=()=>{if(j!==current&&canLeave())display(j)}
+ nav.append(b)
+ })
+}
+function canLeave(){return !dirty||confirm('当前内容尚未保存，确定放弃修改吗？')}
+for(const id of ['title','body'])$(id).oninput=()=>{dirty=true;message('有未保存的修改');count()}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+$('create').onclick=()=>{if(canLeave())display(-1)}
+$('save').onclick=()=>{
+ const item={title:$('title').value.trim(),body:$('body').value}
+ if(!item.title||!item.body.trim())return message('请填写标题和正文')
+ const next=stories.slice(),i=current<0?next.length:current
+ next[i]=item
+ try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(next))}
+ catch{return message('保存失败，请导出 TXT 备份')}
+ stories=next;display(i)
+}
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+ const s=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+ if(!s.trim())return message('文件为空')
+ if(canLeave()){display(-1,f.name.replace(/\.txt$/i,''),s);dirty=true;message('已导入，请保存')}
+ }catch{message('读取失败，请使用 UTF-8 文本')}
+}
+$('download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$('body').value],{type:'text/plain;charset=utf-8'}))
+ a.download=($('title').value.trim()||'未命名')+'.txt';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+try{
+ const data=JSON.parse(localStorage.getItem(key)??'[]')
+ if(!Array.isArray(data)||!data.every(x=>typeof x?.title==='string'&&typeof x.body==='string'))throw Error()
+ stories=data
+}catch{blocked=true}
+display(stories.length?0:-1)
+if(blocked)message('本地记录不可读，已暂停保存，请导出备份')
+</script>
+</html>

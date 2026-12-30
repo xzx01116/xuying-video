@@ -1,0 +1,13 @@
+.venv/
+.venv-local/
+__pycache__/
+*.sqlite3*
+*.studio/
+node_modules/
+dist/
+
+.env
+.env.*
+*.pem
+*.key
+
